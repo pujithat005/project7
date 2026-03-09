@@ -40,3 +40,30 @@
 .read-the-docs {
   color: #888;
 }
+button{
+  background-color: rgb(75, 37, 109);
+  margin:4px;
+  font-size: medium;
+padding:6px;
+
+}
+body{
+  background: linear-gradient(90deg,rgb(110, 119, 155),rgb(90, 70, 116))
+}
+input[type="text"]{
+ padding: 7px;
+ box-shadow: 0 0 5px rgba(106, 13, 173, 0.5);
+ background-color: rgb(66, 15, 67);
+ border:none;
+ border-radius: 5px;
+}
+
+input[type="text"]::placeholder {
+  color: rgb(255, 255, 255);
+}
+.app{
+  padding-right: 20px;
+}
+
+
+

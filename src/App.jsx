@@ -1,52 +1,60 @@
-import React, { useState } from 'react'
-import'./App.css'
-const API_KEY = '3fa9e88b08ad48cbf607845af03c311f'
+import React,{useState} from 'react'
+
+import './App.css'
+const API_KEY = "f1bccc4a8d10dfa50b9e8fb16289b96c";
 export default function App() {
-  const[city,setCity]=useState("");
-  const[weather,setWeather]=useState(null);
+  const [city,setCity] = useState("");
+  const [weather,setWeather]= useState(null);
   const[error,setError]=useState("");
-  const getWeather= async(e)=>{
-     
+
+  const getWeather = async ()=>{
     if(!city){
       setError("Please enter a city name");
-    return;
-    } 
-
-    try{
+      return;
+    }
+  
+  try {
       setError("");
-      const response= await fetch('https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric');
+      const response = await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
+      );
       if(!response.ok){
-        throw new Error("City not found");
+        throw new Error ("city not found");
       }
-      const data= await response.json();
+      const data = await response.json();
       setWeather(data);
-    }catch(err){
-      setError(err.message);
-      setWeather(null);
+    }
+    catch(err){
+       setWeather(null);
+       setError(err.message);
     }
   };
-    return (
-      <div className='app'>
-        <div className='headder'>
-        <h1>Wheather App</h1></div>
-        <div className='section'>
-          <div className="search">
-            <input type="text" placeholder='Enter city name' value={city} onChange={(e)=>setCity(e.target.value)}/>
-            <button type='submit' placeholder="Submit" onClick={getWeather}>abcd</button>
+  return (
+    <div className = 'app'>
+      <div className='header'>
+        <h1>Weather App</h1>
+        </div>
+        <div className = 'section'>
+          <div className = 'search'>
+            <input type = 'text' placeholder = 'Enter a city' 
+            value = {city} onChange={(e)=>setCity(e.target.value)}required className="searchBar"/>
+            <button type = 'submit' placeholder='submit' onClick={getWeather}>Search</button>
           </div>
-          {error && <p className='error'>{error}</p>}
-          {weather &&(
-            <div className="weather-card">
-              <h2>{weather.name}</h2>
-              <p>Temperature: {weather.main.temp}C</p>
-              <p>Description: {weather.weather[0].description}</p>
-              <p>Humidity: {weather.main.humidity}m</p>
+          {error && <p className ="error">{error}</p>}{
+            weather && (
+              <div className = 'weather-card'>
+                <h2>{weather.name}</h2>
+                <p>Temperature: {weather.main.temp}C</p>
+                <p>Humidity:{weather.main.humidity}%</p>
+                <p>Weather: {weather.weather[0].description}</p>
+                <p>Wind speed:{weather.wind.speed}m/s</p>
+              </div>
+            )
+          }
         </div>
-          )}
+        <div className = 'footer'>
+          <p>Copyright - @2500030626</p>
         </div>
-        <div className='footer'> 
-          <p>Copyright-@ poojitha</p>
-        </div>
-      </div>
-    )
-  }
+    </div>
+  )
+}
